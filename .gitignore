@@ -1,0 +1,13 @@
+/dist/
+/bin/
+/obj/
+*.exe
+*.dll
+*.user
+*.dat
+*.json
+*.log
+*.zip
+.env*
+reference.png
+.vs/
