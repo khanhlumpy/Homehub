@@ -1,0 +1,25 @@
+name: Windows preview
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and test offline
+        shell: pwsh
+        run: ./build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CleanHub-windows-x64
+          path: |
+            dist/CleanHub.exe
+            README.md
+            PRIVACY.md
+          if-no-files-found: error
