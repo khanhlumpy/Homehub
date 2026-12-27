@@ -23,9 +23,9 @@ partial class Hub
                 .Replace("-", "")
                 .ToLowerInvariant() == Digest;
     }
-    async Task<bool> EnsureConnector()
+    Task<bool> EnsureConnector(){return PrepareConnector(w,ConnectorPath,Say);}
+    internal static async Task<bool> PrepareConnector(Window w,string path,Action<string> Say)
     {
-        var path = ConnectorPath;
         if (File.Exists(path) && Verified(path))
             return true;
         if (MessageBox.Show(
@@ -44,7 +44,7 @@ partial class Hub
         {
             using (var client = new WebClient())
             {
-                client.Headers[HttpRequestHeader.UserAgent] = "CleanHub/0.1";
+                client.Headers[HttpRequestHeader.UserAgent] = "CleanHub/0.2";
                 await client.DownloadFileTaskAsync(new Uri(SourceUrl), pending);
             }
             if (!Verified(pending))

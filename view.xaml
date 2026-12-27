@@ -1,0 +1,128 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="CleanHub D9" Width="480" Height="756" MinWidth="455" MinHeight="490" WindowStartupLocation="CenterScreen" Background="{DynamicResource Base}" Foreground="{DynamicResource Ink}" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+<Window.Resources>
+<Style TargetType="Button">
+<Setter Property="Background" Value="{DynamicResource Control}"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="42"/><Setter Property="Padding" Value="12,4"/><Setter Property="FontWeight" Value="SemiBold"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+<ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value=".82"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value=".43"/></Trigger></ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+</Window.Resources><Grid><Grid Name="dashboard">
+<Grid><Grid.ColumnDefinitions><ColumnDefinition Width="450"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,22,18,22">
+<DockPanel LastChildFill="True">
+<Border DockPanel.Dock="Right" Background="{DynamicResource Control}" Padding="3" CornerRadius="12">
+<StackPanel Orientation="Horizontal">
+<Button Name="lightMode" Height="28" Width="75" Padding="2" FontSize="13" ToolTip="Dùng giao diện sáng"><StackPanel Orientation="Horizontal"><Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4" Data="M8,4 A4,4 0 1 1 7.99,4 M8,0 V2 M8,14 V16 M0,8 H2 M14,8 H16 M2,2 L3.5,3.5 M12.5,12.5 L14,14 M2,14 L3.5,12.5 M12.5,3.5 L14,2" VerticalAlignment="Center"/><TextBlock Text="Sáng" Margin="6,0,0,0"/></StackPanel></Button>
+<Button Name="darkMode" Height="28" Width="65" Padding="2" FontSize="13" ToolTip="Dùng giao diện tối"><StackPanel Orientation="Horizontal"><Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M9,0 A8,8 0 1 0 16,10 A7,7 0 0 1 9,0 Z" VerticalAlignment="Center"/><TextBlock Text="Tối" Margin="6,0,0,0"/></StackPanel></Button>
+</StackPanel></Border>
+<StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="DREAME   /   D9" Foreground="{DynamicResource Accent}" FontSize="13" FontWeight="Bold"/><TextBlock Text="Xiaomi Home · Việt Nam" Foreground="{DynamicResource Muted}" Margin="14,0,0,0" FontSize="12"/></StackPanel>
+</DockPanel>
+<Border Background="{DynamicResource Card}" Padding="20" CornerRadius="18" Margin="0,11,0,16"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="140"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Image Name="product0" Width="132" Height="108" Margin="-9,0,0,0" HorizontalAlignment="Left" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False"/>
+<StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Name="title" Text="Dreame D9" FontSize="23" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/><TextBlock Name="state" Text="Chưa kết nối" Margin="0,3,0,12" Foreground="{DynamicResource Muted}"/><DockPanel><TextBlock Name="battery" Text="— %" DockPanel.Dock="Right" Width="50" TextAlignment="Right" Foreground="{DynamicResource Accent}"/><ProgressBar Name="level" Height="6" Foreground="{DynamicResource Accent}" Background="{DynamicResource Track}" BorderThickness="0"/></DockPanel></StackPanel></Grid></Border>
+<StackPanel Name="setup">
+<TextBlock Text="Kết nối robot" FontSize="21" FontWeight="SemiBold"/>
+<TextBlock Text="Đăng nhập trên trang Xiaomi bằng tài khoản đang dùng trên điện thoại. Xem kỹ quyền truy cập trước khi đồng ý." Margin="0,8,0,15" Foreground="{DynamicResource Muted}"/>
+<Button Name="login" Content="Đăng nhập Xiaomi" Background="{DynamicResource Primary}" Foreground="{DynamicResource OnPrimary}"/>
+<StackPanel Name="paste" Visibility="Collapsed">
+<TextBlock Text="Khi trình duyệt chuyển tới https://127.0.0.1:8000/login_redirect, hãy sao chép toàn bộ địa chỉ và dán bên dưới, kể cả khi trang không tải được. Không gửi đường dẫn này cho ai." Margin="0,12,0,9" FontSize="13"/>
+<PasswordBox Name="url" Padding="8" Background="{DynamicResource Control}" Foreground="{DynamicResource Ink}" BorderThickness="1" BorderBrush="{DynamicResource Edge}" MaxLength="8192"/>
+<Button Name="finish" Margin="0,8,0,0" Content="Hoàn tất kết nối"/>
+</StackPanel>
+<TextBlock Text="Dùng xiaomi-home-cli của bên thứ ba. Phiên đăng nhập được lưu mã hóa theo tài khoản Windows. Ứng dụng ưu tiên mạng nội bộ, có thể dùng dịch vụ Xiaomi khi cần." FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,14,0,0"/>
+</StackPanel>
+<StackPanel Name="panel" Visibility="Collapsed">
+<ComboBox Name="devices" Padding="8" Margin="0,0,0,12" Visibility="Collapsed"/>
+<Border Background="{DynamicResource Stats}" CornerRadius="12" Margin="0,0,0,14" Padding="16,11">
+<UniformGrid Columns="2">
+<StackPanel><TextBlock Text="Diện tích đã dọn" Foreground="{DynamicResource Muted}"/><TextBlock Name="area" Text="— m²" FontSize="21" FontWeight="SemiBold"/></StackPanel>
+<StackPanel><TextBlock Text="Thời gian dọn" Foreground="{DynamicResource Muted}"/><TextBlock Name="minutes" Text="— phút" FontSize="21" FontWeight="SemiBold"/></StackPanel>
+</UniformGrid></Border>
+<StackPanel Name="commands">
+<Button Name="start" Content="Bắt đầu dọn dẹp" Background="{DynamicResource Primary}" Foreground="{DynamicResource OnPrimary}"/>
+<UniformGrid Columns="2" Margin="0,9,0,19"><Button Name="pause" Content="Tạm dừng" Margin="0,0,5,0"/><Button Name="dock" Content="Về trạm sạc" Margin="5,0,0,0"/></UniformGrid>
+<TextBlock Text="Lực hút" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,8"/>
+<UniformGrid Columns="2"><Button Name="s0" Content="Yên tĩnh" Margin="0,0,5,7"/><Button Name="s1" Content="Tiêu chuẩn" Margin="5,0,0,7"/><Button Name="s2" Content="Mạnh" Margin="0,0,5,7"/><Button Name="s3" Content="Turbo" Margin="5,0,0,7"/></UniformGrid>
+</StackPanel>
+<UniformGrid Columns="3" Margin="0,9,0,0"><Button Name="parts" Foreground="{DynamicResource Accent}" Margin="0,0,5,0" Content="Phụ kiện"/><Button Name="reload" Content="Cập nhật" Margin="0,0,5,0"/><Button Name="logout" Content="Đăng xuất" Margin="5,0,0,0"/></UniformGrid>
+</StackPanel>
+<TextBlock Name="note" Margin="0,15,0,0" Foreground="{DynamicResource Accent}" FontSize="13" Text="Thu nhỏ để chạy dưới khay hệ thống."/>
+</StackPanel></ScrollViewer>
+<Grid Grid.Column="1" Margin="4,20,22,18" Name="right" Visibility="Collapsed">
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="108"/></Grid.RowDefinitions>
+<DockPanel Margin="0,0,0,10"><Button DockPanel.Dock="Right" Name="rooms" Content="Chọn phòng" Height="34" Background="{DynamicResource Primary}" Foreground="{DynamicResource OnPrimary}" Margin="6,0,0,0"/><Button DockPanel.Dock="Right" Name="map" Height="34" Content="Tải lại" Margin="6,0,0,0" /><Button DockPanel.Dock="Right" Height="34" Name="editMap" Content="Chỉnh sửa"/><TextBlock Text="Bản đồ nhà" VerticalAlignment="Center" FontSize="19" FontWeight="SemiBold"/></DockPanel>
+<Grid Grid.Row="1">
+<Border Background="{DynamicResource MapGround}" CornerRadius="16" Padding="10"><Image Name="floor" Cursor="Hand" ToolTip="Nhấn để xem ảnh lớn" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+<Border Name="mapAccess" Background="{DynamicResource Card}" CornerRadius="16" Padding="14" Visibility="Collapsed">
+<Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<TextBlock Text="Quét mã bằng Xiaomi Home trên điện thoại và xác nhận đúng tài khoản của D9." FontWeight="SemiBold" TextAlignment="Center"/>
+<Image Name="mapQr" Grid.Row="1" Stretch="Uniform" Margin="0,8" MaxWidth="280" MaxHeight="280"/>
+<TextBlock Grid.Row="2" Text="Phiên Xiaomi được mã hóa trên máy này và dùng để tải bản đồ. Không chia sẻ mã QR." Foreground="{DynamicResource Muted}" FontSize="12" TextAlignment="Center"/>
+</Grid></Border></Grid>
+<StackPanel Grid.Row="2" Margin="0,9,0,12">
+<DockPanel><Button DockPanel.Dock="Right" Name="mapConnect" Content="Kết nối bản đồ" FontSize="12" Padding="9,2" Height="28" Margin="5,0,0,0"/><TextBlock VerticalAlignment="Center" Name="mapinfo" Foreground="{DynamicResource Accent}" FontWeight="SemiBold"/></DockPanel>
+<TextBlock Name="mapmsg" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,3,0,0"/>
+</StackPanel>
+<DockPanel Grid.Row="3" Margin="0,0,0,9"><CheckBox DockPanel.Dock="Right" Name="alerts" IsChecked="True" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Content="Báo trên Windows"/><Button Name="tryAlert" DockPanel.Dock="Right" Height="28" FontSize="12" Margin="0,0,14,0" Content="Báo thử"/><TextBlock Text="Thông báo" FontSize="17" FontWeight="SemiBold"/></DockPanel>
+<Border Grid.Row="4" Background="{DynamicResource Card}" Padding="12" CornerRadius="12"><ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock Name="history" Foreground="{DynamicResource Muted}" FontSize="13" LineHeight="22"/></ScrollViewer></Border>
+</Grid></Grid></Grid>
+<Grid Name="partsPage" Visibility="Collapsed" Margin="24,20"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<DockPanel Margin="0,0,0,17"><Button Name="partsBack" Content="←  Quay lại" Foreground="{DynamicResource Accent}" Height="36" Margin="0,0,16,0"/><Button DockPanel.Dock="Right" Name="partsRefresh" Height="36" Content="Cập nhật" Background="{DynamicResource Primary}" Foreground="{DynamicResource OnPrimary}"/><TextBlock Text="Sử dụng phụ kiện" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel>
+<ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel><Border Background="{DynamicResource Panel}" CornerRadius="16" Margin="0,0,0,12" Padding="22,16"><Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="0.34*" MaxWidth="216"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<Image Name="product1" Height="136" Margin="0,0,22,0" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False"/>
+<StackPanel Grid.Column="1" VerticalAlignment="Center">
+<DockPanel><TextBlock Name="pct0" DockPanel.Dock="Right" FontWeight="Bold" FontSize="29" Foreground="{DynamicResource Accent}" Text="—%"/><TextBlock Text="Bộ lọc" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold"/></DockPanel>
+<Border CornerRadius="4" ClipToBounds="True" Margin="0,10,0,9"><ProgressBar Name="bar0" Height="7" Background="{DynamicResource Track}" Foreground="{DynamicResource Accent}" BorderThickness="0" Maximum="100"/></Border>
+<TextBlock Name="hours0" Foreground="{DynamicResource Muted}" Text="Thời gian còn lại chưa xác định"/>
+<Expander Header="Cách bảo dưỡng" Foreground="{DynamicResource Link}" Margin="0,9,0,0"><TextBlock Foreground="{DynamicResource Muted}" Margin="22,6,0,0" Text="Gõ nhẹ để loại bỏ bụi. Kiểm tra các nếp gấp và thay bộ lọc nếu bị rách."/></Expander>
+</StackPanel></Grid></Border>
+<Border Background="{DynamicResource Panel}" CornerRadius="16" Margin="0,0,0,12" Padding="22,16"><Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="0.34*" MaxWidth="216"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<Image Name="product2" Height="136" Margin="0,0,22,0" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False"/>
+<StackPanel Grid.Column="1" VerticalAlignment="Center">
+<DockPanel><TextBlock Name="pct1" DockPanel.Dock="Right" FontWeight="Bold" FontSize="29" Foreground="{DynamicResource Accent}" Text="—%"/><TextBlock Text="Bàn chải bên" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold"/></DockPanel>
+<Border CornerRadius="4" ClipToBounds="True" Margin="0,10,0,9"><ProgressBar Name="bar1" Height="7" Background="{DynamicResource Track}" Foreground="{DynamicResource Accent}" BorderThickness="0" Maximum="100"/></Border>
+<TextBlock Name="hours1" Foreground="{DynamicResource Muted}" Text="Thời gian còn lại chưa xác định"/>
+<Expander Header="Cách bảo dưỡng" Foreground="{DynamicResource Link}" Margin="0,9,0,0"><TextBlock Foreground="{DynamicResource Muted}" Margin="22,6,0,0" Text="Gỡ tóc và sợi chỉ quanh trục. Kiểm tra các nhánh chổi có cong hoặc mòn không."/></Expander>
+</StackPanel></Grid></Border>
+<Border Background="{DynamicResource Panel}" CornerRadius="16" Margin="0,0,0,12" Padding="22,16"><Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="0.34*" MaxWidth="216"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<Image Name="product3" Height="136" Margin="0,0,22,0" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False"/>
+<StackPanel Grid.Column="1" VerticalAlignment="Center">
+<DockPanel><TextBlock Name="pct2" DockPanel.Dock="Right" FontWeight="Bold" FontSize="29" Foreground="{DynamicResource Accent}" Text="—%"/><TextBlock Text="Bàn chải chính" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold"/></DockPanel>
+<Border CornerRadius="4" ClipToBounds="True" Margin="0,10,0,9"><ProgressBar Name="bar2" Height="7" Background="{DynamicResource Track}" Foreground="{DynamicResource Accent}" BorderThickness="0" Maximum="100"/></Border>
+<TextBlock Name="hours2" Foreground="{DynamicResource Muted}" Text="Thời gian còn lại chưa xác định"/>
+<Expander Header="Cách bảo dưỡng" Foreground="{DynamicResource Link}" Margin="0,9,0,0"><TextBlock Foreground="{DynamicResource Muted}" Margin="22,6,0,0" Text="Gỡ tóc trên con lăn và hai đầu trục. Kiểm tra lông chổi trước khi lắp lại."/></Expander>
+</StackPanel></Grid></Border></StackPanel></ScrollViewer>
+<TextBlock Grid.Row="2" Margin="0,10,0,0" Name="partsNote" Foreground="{DynamicResource Muted}"/></Grid>
+<Grid Name="editor" Visibility="Collapsed" Margin="22,18">
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+<DockPanel Margin="0,0,0,16">
+<Button Name="editBack" Height="34" Content="←  Quay lại"/>
+<Button Name="localFloor" DockPanel.Dock="Right" Margin="6,0,0,0" Content="Bản nháp" Height="34"/><Button Name="readFloor" DockPanel.Dock="Right" Height="34" Content="Tải từ D9"/>
+<TextBlock Text="Chỉnh sửa bản đồ" FontWeight="SemiBold" FontSize="21" Margin="16,0" VerticalAlignment="Center"/>
+</DockPanel>
+<Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="355"/></Grid.ColumnDefinitions>
+<Border Background="{DynamicResource Stats}" CornerRadius="18" Padding="12">
+<Grid><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<Viewbox><Canvas Name="paper" Background="Transparent" Cursor="Cross"/></Viewbox>
+<TextBlock Grid.Row="1" Name="floorCaption" HorizontalAlignment="Center" Margin="0,10,0,0" Foreground="{DynamicResource Muted}"/>
+</Grid></Border>
+<ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Margin="18,0,0,0"><StackPanel>
+<TextBlock Name="sourceTitle" FontWeight="SemiBold" FontSize="18" Foreground="{DynamicResource Accent}"/>
+<TextBlock Name="sourceHelp" Margin="0,5,0,14" Foreground="{DynamicResource Muted}"/>
+<TextBlock Text="Phòng" FontWeight="SemiBold" Margin="0,0,0,5"/>
+<UniformGrid Columns="3"><Button Name="mode0" Content="Hợp nhất" Margin="0,0,4,0"/><Button Name="mode1" Content="Tách ra" Margin="2,0"/><Button Name="mode2" Content="Đổi tên" Margin="4,0,0,0"/></UniformGrid>
+<TextBlock Text="Giới hạn di chuyển" FontWeight="SemiBold" Margin="0,16,0,5"/>
+<UniformGrid Columns="2"><Button Name="mode3" Content="Tường ảo" Margin="0,0,3,0"/><Button Name="mode4" Content="Khu vực cấm" Margin="3,0,0,0"/></UniformGrid>
+<Border Background="{DynamicResource Card}" CornerRadius="12" Padding="15" Margin="0,16,0,12"><StackPanel>
+<TextBlock Name="editSelection" FontWeight="SemiBold" FontSize="16"/>
+<TextBlock Name="editHelp" Margin="0,6,0,0" Foreground="{DynamicResource Muted}"/>
+<DockPanel Name="renameBox" Margin="0,10,0,0"><Button Name="renameRoom" DockPanel.Dock="Right" Height="36" Content="Đổi tên"/><TextBox Name="newName" MaxLength="28" Background="{DynamicResource Field}" Foreground="{DynamicResource Ink}" BorderThickness="0" Padding="8" Margin="0,0,6,0"/></DockPanel>
+</StackPanel></Border>
+<UniformGrid Columns="2"><Button Name="undoEdit" Content="↶  Hoàn tác" Margin="0,0,3,0"/><Button Name="resetEdit" Content="Bỏ thay đổi" Margin="3,0,0,0"/></UniformGrid>
+<Button Name="sendEdit" Background="{DynamicResource Primary}" Foreground="{DynamicResource OnPrimary}" Margin="0,12,0,0"/>
+<TextBlock Name="editNote" Margin="0,10,0,0" Foreground="{DynamicResource Warn}"/>
+</StackPanel></ScrollViewer>
+</Grid></Grid></Grid></Window>

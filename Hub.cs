@@ -649,6 +649,7 @@ partial class Hub
     [STAThread]
     static int Main(string[] args)
     {
+        if (args.Contains("--d9")) return D9.RunApp(args);
         bool test = args.Contains("--test");
         bool first;
         using (var guard = new Mutex(true, test ? "CleanHubTestLocal" : "CleanHubLocal", out first))
@@ -663,6 +664,7 @@ partial class Hub
                 var app = new Application();
                 var d = new Hub();
                 d.Init(test);
+                d.B("advancedD9").Click += (o,e) => Process.Start(new ProcessStartInfo(Process.GetCurrentProcess().MainModule.FileName,"--d9"){UseShellExecute=false});
                 if (test && args.Contains("--preview"))
                     d.Preview();
                 if (!test)
