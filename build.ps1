@@ -25,7 +25,7 @@ try {
 }
 $digest=(Get-FileHash $monitor).Hash.ToLowerInvariant()
 Set-Content dist/MonitorDigest.cs ('static class MonitorDigest {public const string SHA256="'+$digest+'";}') -Encoding ascii
-& "$fw\csc.exe" /nologo /target:winexe /optimize /win32icon:CleanHub.ico /codepage:65001 /resource:Main.xaml /resource:rooms.xaml /resource:view.xaml /resource:products.png /resource:dist\D9Monitor.exe,D9Monitor.exe /out:dist\CleanHub.exe /r:"$fw\WPF\PresentationCore.dll" /r:"$fw\WPF\PresentationFramework.dll" /r:"$fw\WPF\WindowsBase.dll" /r:System.Xaml.dll /r:System.Web.dll /r:System.Web.Extensions.dll /r:System.Security.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll Hub.cs Profiles.cs Rooms.cs Map.cs Connector.cs Preview.cs D9.cs Home.cs Parts.cs Theme.cs Editor.cs D9Rooms.cs dist\MonitorDigest.cs
+& "$fw\csc.exe" /nologo /target:winexe /optimize /win32icon:CleanHub.ico /codepage:65001 /resource:Main.xaml /resource:rooms.xaml /resource:view.xaml /resource:products.png /resource:dist\D9Monitor.exe,D9Monitor.exe /out:dist\CleanHub.exe /r:"$fw\WPF\PresentationCore.dll" /r:"$fw\WPF\PresentationFramework.dll" /r:"$fw\WPF\WindowsBase.dll" /r:System.Xaml.dll /r:System.Web.dll /r:System.Web.Extensions.dll /r:System.Security.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll Hub.cs Imilab.cs Profiles.cs Rooms.cs Map.cs Connector.cs Preview.cs D9.cs Home.cs Parts.cs Theme.cs Editor.cs D9Rooms.cs dist\MonitorDigest.cs
 if($LASTEXITCODE){throw 'Build failed'}
 $p=Start-Process -FilePath "$PWD\dist\CleanHub.exe" -ArgumentList '--test' -Wait -PassThru -WindowStyle Hidden
 if($p.ExitCode){throw "Tests failed ($($p.ExitCode))"}

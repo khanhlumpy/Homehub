@@ -1,12 +1,25 @@
-# CleanHub · Windows 0.2.0-preview.1
+# CleanHub · Windows 0.3.0-preview.1
 
-Bảng điều khiển tiếng Việt dành cho Dreame D9 và Dreame W10 đã liên kết với Xiaomi Home. Dự án độc lập, chưa được Xiaomi hoặc Dreame chứng nhận. Chỉ dùng thử nghiệm. Giao diện, sơ đồ và số liệu dưới đây là mô phỏng.
+Bảng điều khiển tiếng Việt dành cho Dreame D9, Dreame W10 và IMILAB V1 đã liên kết với Xiaomi Home. Dự án độc lập, chưa được Xiaomi hoặc Dreame chứng nhận. Chỉ dùng thử nghiệm. Giao diện, sơ đồ và số liệu dưới đây là mô phỏng.
 
 ![Chế độ dùng thử W10](preview.png)
 
-## D9 nâng cao · Mới trong 0.2
+## IMILAB V1 · Thử nghiệm đầu tiên
 
-[Tải bản Windows x64](https://github.com/khanhlumpy/Homehub/releases/tag/v0.2.0-preview.1) · [Nhật ký thay đổi](CHANGELOG.md) · [Dữ liệu và quyền truy cập](PRIVACY.md)
+Máy cần xuất hiện trong tài khoản Xiaomi Home với mã `chuangmi.vacuum.hmi707`. CleanHub đối chiếu mã thiết bị do Xiaomi trả về. Đặt tên robot là V1 không thay đổi mã này.
+
+1. Chạy **CleanHub.exe**, chọn đúng khu vực rồi **Đăng nhập Xiaomi** ở màn hình chính. Mục D9 nâng cao dành riêng cho Dreame D9. Nếu có nhiều robot, chọn IMILAB V1 trong danh sách.
+2. Bấm **Cập nhật** và so pin, trạng thái, chế độ dọn, mã lỗi với Xiaomi Home trước khi gửi lệnh. Dữ liệu qua Xiaomi Cloud có thể trễ. Dấu — nghĩa là không có dữ liệu hợp lệ.
+3. Khi ở cạnh robot, thử bắt đầu, tạm dừng, tiếp tục, sau đó về trạm. Chờ robot phản hồi sau mỗi lần bấm. Nếu chưa xác nhận, kiểm tra Xiaomi Home trước khi thao tác tiếp.
+4. Khi báo lỗi, ghi phiên bản firmware, nút đã bấm, trạng thái thực và mã lỗi. Che tên tài khoản và mã thiết bị. Không gửi token, URL đăng nhập hoặc bản đồ nhà.
+
+Đã kiểm thử mô phỏng theo [MIoT v1](https://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:vacuum:0000A006:chuangmi-hmi707:1) và [MIoT v2](https://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:vacuum:0000A006:chuangmi-hmi707:2). Chưa xác minh với V1 thật. Chưa hỗ trợ bản đồ, chọn phòng, chỉnh giọng hay điều chỉnh nước trên V1. Không quy đổi diện tích và thời gian khi chưa xác minh được đơn vị.
+
+![Màn hình IMILAB V1 với dữ liệu mô phỏng](imilab.png)
+
+## D9 nâng cao
+
+[Tải bản Windows x64](https://github.com/khanhlumpy/Homehub/releases/tag/v0.3.0-preview.1) · [Nhật ký thay đổi](CHANGELOG.md) · [Dữ liệu và quyền truy cập](PRIVACY.md)
 
 1. Giải nén ZIP, chạy **CleanHub.exe** rồi chọn **Mở D9 nâng cao**. Chế độ này mở cửa sổ riêng cho Dreame D9 (p2009) ở khu vực Singapore, thường dùng cho tài khoản Việt Nam. W10 và các khu vực khác tiếp tục dùng bảng điều khiển tiêu chuẩn.
 2. Đăng nhập Xiaomi tại cửa sổ D9. Máy tính và robot cần ở cùng mạng nội bộ để dùng bản đồ và điều khiển theo phòng. Để xem bản đồ đám mây, chọn **Kết nối bản đồ** rồi quét mã QR bằng Xiaomi Home. Đây là phiên đăng nhập bổ sung và có thể cấp quyền rộng hơn quyền xem bản đồ.
@@ -17,7 +30,7 @@ Bảng điều khiển tiếng Việt dành cho Dreame D9 và Dreame W10 đã li
 ## Chạy thử
 
 1. Giải nén gói Windows x64 vào thư mục riêng trên Windows 10 hoặc 11 với .NET Framework 4.8. Mở CleanHub.exe. Bản thử nghiệm chưa ký số.
-2. Chọn **Dùng thử với hai robot mô phỏng**. Dùng danh sách phía trên các số liệu để đổi giữa D9 và W10. Các lệnh trong chế độ này chỉ thay đổi dữ liệu trong bộ nhớ.
+2. Chọn **Dùng thử với ba robot mô phỏng**. Dùng danh sách phía trên các số liệu để đổi giữa D9, W10 và V1. Các lệnh trong chế độ này chỉ thay đổi dữ liệu trong bộ nhớ.
 3. Muốn kết nối thiết bị thật, thoát mô phỏng và chọn máy chủ phù hợp với Xiaomi Home. Tài khoản Việt Nam thường dùng Singapore. Ứng dụng hỗ trợ một phiên Xiaomi cho mỗi tài khoản Windows. Đăng xuất trước khi đổi tài khoản.
 4. Chọn **Đăng nhập Xiaomi**. Nếu đồng ý, ứng dụng tải [xiaomi-home-cli v0.2.0](https://github.com/xeodou/xiaomi-home-cli/releases/tag/v0.2.0) từ GitHub và kiểm tra SHA-256 trước khi chạy. Đọc [quyền truy cập](PRIVACY.md) và kiểm tra tên ứng dụng, phạm vi cấp quyền trên trang Xiaomi.
 5. Sau khi đăng nhập, sao chép đầy đủ địa chỉ chuyển hướng bắt đầu bằng `https://127.0.0.1:8000/login_redirect` từ thanh địa chỉ vào ô bảo mật của CleanHub. Trang nội bộ có thể không tải được. Không chia sẻ URL, không tắt bảo mật trình duyệt.
@@ -33,7 +46,7 @@ Bảng điều khiển tiếng Việt dành cho Dreame D9 và Dreame W10 đã li
 | Chọn phòng theo lịch một phòng | Thử nghiệm | Chưa mở |
 | Khung bản đồ trực tiếp | Tùy firmware | Chưa xác minh |
 
-Chỉ hai mã model trên được nhận diện. W10 Pro là model khác. Điều khiển khởi động giặt và sấy chưa được triển khai. Để tải tệp bản đồ đám mây của D9, dùng D9 nâng cao. Nếu robot trả khung I nén zlib tương thích, nút **Tải bản đồ** có thể hiển thị sơ đồ. Không có ảnh nhà mặc định. Sau khi yêu cầu bản đồ, ứng dụng thử làm mới khi robot hoạt động. Trạng thái được kiểm tra mỗi phút với máy đang chọn khi cửa sổ chọn phòng đóng.
+Bảng trên áp dụng cho hai mẫu Dreame. Phần IMILAB V1 được mô tả riêng ở đầu trang. W10 Pro là model khác. Điều khiển khởi động giặt và sấy chưa được triển khai. Để tải tệp bản đồ đám mây của D9, dùng D9 nâng cao. Nếu robot trả khung I nén zlib tương thích, nút **Tải bản đồ** có thể hiển thị sơ đồ. Không có ảnh nhà mặc định. Sau khi yêu cầu bản đồ, ứng dụng thử làm mới khi robot hoạt động. Trạng thái được kiểm tra mỗi phút với máy đang chọn khi cửa sổ chọn phòng đóng.
 
 D9 dùng mục **Theo phòng** để đọc lịch có đúng một phòng. Đối chiếu giờ của lịch đã tắt với Xiaomi Home. Chọn tối đa bốn phòng cùng bản đồ và xác nhận tầng, thứ tự, lực hút, nước lau trước khi chạy. Không tự tạo hoặc sửa lịch. Kiểm tra thực địa trước khi tin vào chức năng này. Bản dùng chung không mang theo vùng bấm từ ảnh của bản cá nhân.
 

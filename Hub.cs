@@ -44,7 +44,7 @@ partial class Hub
     }
     void Reset()
     {
-        online = false;
+        online = false; if(V1)ClearV1();
         C<TextBlock>("state").Text = "Chưa kết nối";
         C<TextBlock>("battery").Text = "— %";
         C<ProgressBar>("level").Value = 0;
@@ -228,6 +228,7 @@ partial class Hub
         {
             bots.Add(new Bot("demo1", "Dreame D9", false));
             bots.Add(new Bot("demo2", "Dreame W10", true));
+            bots.Add(new Bot("demo3","IMILAB V1",false,true){state=9,battery=100,fan=2});
         }
         else
         {
@@ -243,7 +244,7 @@ partial class Hub
             cb.Items.Add(b.ToString());
         if (bots.Count == 0)
         {
-            Say("Không thấy Dreame D9 hoặc W10. Kiểm tra máy chủ đã chọn và quyền truy cập.");
+            Say("Không thấy D9, W10 hoặc IMILAB V1. Kiểm tra máy chủ đã chọn và quyền truy cập.");
             return;
         }
         if (bots.Count > 1 && !demo)
@@ -251,7 +252,7 @@ partial class Hub
             Say("Chọn một robot trong danh sách.");
             return;
         }
-        cb.SelectedIndex = demo ? 1 : 0;
+        cb.SelectedIndex = demo ? (Environment.GetCommandLineArgs().Contains("--v1") ? 2 : 1) : 0;
         SelectBot(cb.SelectedIndex);
         await Read();
     }
@@ -267,6 +268,7 @@ partial class Hub
     }
     async Task Read()
     {
+        if(V1){await ReadV1();return;}
         if (did == null)
             return;
         if (demo)
@@ -398,6 +400,7 @@ partial class Hub
     }
     async Task Send(string key)
     {
+        if(V1 && online && did!=null){await SendV1(key);return;}
         if (!online || did == null)
             return;
         if (demo)
@@ -462,7 +465,7 @@ partial class Hub
                 Show("setup", true);
                 Say(wasDemo ? "Đã thoát mô phỏng." : "Đã xóa phiên đăng nhập trên máy này.");
                 break;
-            case "map":
+            case "map": if(V1)break;
                 await FetchMap();
                 Say("Cập nhật trạng thái tự động mỗi phút.");
                 break;
@@ -503,7 +506,7 @@ partial class Hub
     {
         using (var stream = typeof(Hub).Assembly.GetManifestResourceStream("Main.xaml")) w =
             (Window)XamlReader.Load(stream);
-        B("rooms").Click += (o, e) => Rooms();
+        B("rooms").Click += (o, e) => {if(!V1)Rooms();};
         if (test)
             CheckProfiles();
         foreach (string n in

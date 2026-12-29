@@ -1,3 +1,10 @@
+# 0.3.0-preview.1 · IMILAB V1
+
+- Nhận diện chuangmi.vacuum.hmi707 trên bảng điều khiển tiêu chuẩn. Thêm robot mô phỏng thứ ba.
+- Đọc pin, trạng thái, lỗi, chế độ dọn, lực hút, mức nước, âm lượng và tuổi thọ bộ lọc qua Xiaomi Cloud.
+- Tách lệnh dọn, tạm dừng, tiếp tục, về trạm và bốn mức hút khỏi cấu hình Dreame. Kiểm tra lại trạng thái sau lệnh và không tự gửi lại.
+- Chưa kiểm thử V1 thật. Chưa hỗ trợ bản đồ, dọn phòng hoặc gói giọng cho V1. Không kèm thay đổi giọng nói của bản D9 cài riêng.
+
 # CleanHub 0.2.0-preview.1
 
 Bản thử nghiệm Windows x64 bổ sung D9 nâng cao cho Dreame D9 p2009 tại Việt Nam qua máy chủ Singapore. Bảng điều khiển D9/W10 và chế độ mô phỏng vẫn có trong cùng CleanHub.exe.

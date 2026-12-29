@@ -10,21 +10,21 @@ partial class Hub
     class Bot
     {
         public readonly string id, name;
-        public readonly bool w10;
+        public readonly bool w10, v1; public int fault;
         public bool local;
         public int state, battery, fan = 1, water = 2;
-        public Bot(string id, string name, bool w10)
+        public Bot(string id, string name, bool w10, bool v1=false)
         {
             this.id = id;
             this.name = name;
-            this.w10 = w10;
+            this.w10 = w10; this.v1=v1;
             state = 6;
             battery = w10 ? 78 : 91;
         }
         public string Model
         {
             get {
-                return w10 ? "Dreame W10" : "Dreame D9";
+                return v1 ? "IMILAB V1" : w10 ? "Dreame W10" : "Dreame D9";
             }
         }
         public override string ToString()
@@ -43,18 +43,19 @@ partial class Hub
             return null;
         string model = Get(dev, "model"), id = Get(dev, "did"), name = Get(dev, "name").Trim();
         if (!Regex.IsMatch(id, @"\A[0-9]{1,20}\z") ||
-            (model != "dreame.vacuum.p2009" && model != "dreame.vacuum.p2027"))
+            (model != "dreame.vacuum.p2009" && model != "dreame.vacuum.p2027" && model != V1Model))
             return null;
         bool w10 = model.EndsWith("p2027");
+        if(model==V1Model)return new Bot(id,name==""?"IMILAB V1":name,false,true);
         var bot = new Bot(id, string.IsNullOrWhiteSpace(name) ? (w10 ? "Dreame W10" : "Dreame D9") : name, w10);
         bot.local = Get(dev, "local_ip") != "" && Get(dev, "token").Length == 32;
         return bot;
     }
     void NewTitle()
     {
-        current = null;
+        current = null; V1Layout(false);
         C<TextBlock>("title").Text = "CleanHub";
-        C<TextBlock>("brand").Text = "Dreame   /   D9 + W10";
+        C<TextBlock>("brand").Text = "D9   /   W10   /   IMILAB V1";
         Show("wet", false);
         Show("flat", false);
         Show("inside", true);
@@ -72,7 +73,7 @@ partial class Hub
         Show("flat", current.w10);
         Show("circle", !current.w10);
         Show("inside", !current.w10);
-        B("rooms").Visibility = current.w10 ? Visibility.Collapsed : Visibility.Visible;
+        V1Layout(V1); B("dock").Content="Về trạm sạc"; B("rooms").Visibility = current.w10 || V1 ? Visibility.Collapsed : Visibility.Visible;
     }
     void Moisture(int water)
     {
@@ -168,7 +169,7 @@ partial class Hub
         Simulate("start");
         if (b.state != 13 || current.state != 1 || C<StackPanel>("wet").Visibility != Visibility.Collapsed)
             throw new Exception("switch");
-        demo = false;
+        CheckV1(); demo = false;
         bots.Clear();
         did = null;
         NewTitle();
